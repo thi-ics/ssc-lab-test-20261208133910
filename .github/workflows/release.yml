@@ -137,7 +137,7 @@ jobs:
       - name: Record image digest
         env:
           DIGEST: ${{ steps.image.outputs.digest }}
-        run: echo "Image digest: ${IMAGE}@${DIGEST}"
+        run: 'echo "Image digest: ${IMAGE}@${DIGEST}"'
 
       - name: Verify published provenance
         env:
