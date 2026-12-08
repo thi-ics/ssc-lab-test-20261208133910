@@ -70,6 +70,11 @@ jobs:
           push: true
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
 
+      - name: Pull image into the runner's native Docker engine
+        env:
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: docker pull "${IMAGE}@${DIGEST}"
+
       - name: Scan the published image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
